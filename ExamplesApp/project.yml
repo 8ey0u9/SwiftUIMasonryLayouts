@@ -3,6 +3,10 @@ options:
   minimumXcodeGenVersion: 2.38.0
   deploymentTarget:
     iOS: "26.0"
+settings:
+  base:
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_VERSION: 6.0
 packages:
   SwiftUIMasonryLayouts:
     path: ..
@@ -16,7 +20,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: thought.swiftuimasonrylayouts.examples
         INFOPLIST_FILE: SwiftUIMasonryLayoutsExamplesApp/Info.plist
-        SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
         SUPPORTS_MACCATALYST: NO
@@ -27,4 +30,13 @@ targets:
       - package: SwiftUIMasonryLayouts
         product: SwiftUIMasonryLayouts
     scheme:
-      testTargets: []
+      gatherCoverageData: false
+      testTargets:
+        - SwiftUIMasonryLayoutsExamplesAppUITests
+  SwiftUIMasonryLayoutsExamplesAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: SwiftUIMasonryLayoutsExamplesAppUITests
+    dependencies:
+      - target: SwiftUIMasonryLayoutsExamplesApp

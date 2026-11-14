@@ -6,22 +6,35 @@ internal struct MasonryMetrics: Equatable {
     let containerSize: CGSize
     let axis: Axis
     let spacing: CGFloat
+    let itemSpacing: CGFloat
     let trackCount: Int
     let trackSize: CGFloat
 
-    init(containerSize: CGSize, axis: Axis, tracks: MasonryTracks, spacing: CGFloat) {
-        let safeWidth = MasonryValidation.normalizedLength(containerSize.width)
-        let safeHeight = MasonryValidation.normalizedLength(containerSize.height)
+    init(
+        containerSize: CGSize,
+        axis: Axis,
+        tracks: MasonryTracks,
+        spacing: CGFloat,
+        itemSpacing: CGFloat? = nil,
+        itemCount: Int? = nil
+    ) {
+        let safeWidth = MasonryValidation.normalizedLayoutLength(containerSize.width)
+        let safeHeight = MasonryValidation.normalizedLayoutLength(containerSize.height)
 
         self.containerSize = CGSize(width: safeWidth, height: safeHeight)
         self.axis = axis
         self.spacing = MasonryValidation.normalizedSpacing(spacing)
+        self.itemSpacing = MasonryValidation.normalizedSpacing(itemSpacing ?? spacing)
 
         let availableCrossAxis = axis == .vertical ? safeWidth : safeHeight
 
         switch tracks {
         case .fixed(let count):
-            self.trackCount = MasonryValidation.normalizedFixedTrackCount(count)
+            let requestedTrackCount = MasonryValidation.normalizedFixedTrackCount(count)
+            self.trackCount = Self.effectiveTrackCount(
+                requestedTrackCount: requestedTrackCount,
+                itemCount: itemCount
+            )
         case .adaptive(min: let minimum):
             let normalizedMinimum = MasonryValidation.normalizedAdaptiveMinimum(minimum)
             let rawTrackCount = Self.stableAdaptiveTrackCountRatio(
@@ -30,15 +43,38 @@ internal struct MasonryMetrics: Equatable {
                 spacing: self.spacing
             )
 
-            if !rawTrackCount.isFinite || Double(rawTrackCount) >= Double(Int.max) {
-                self.trackCount = Int.max
+            let requestedTrackCount: Int
+            if !rawTrackCount.isFinite {
+                requestedTrackCount = MasonryValidation.maximumTrackCount
             } else {
-                self.trackCount = max(1, Int(rawTrackCount))
+                let truncatedTrackCount = rawTrackCount >= CGFloat(Int.max)
+                    ? MasonryValidation.maximumTrackCount
+                    : Int(rawTrackCount)
+                requestedTrackCount = MasonryValidation.normalizedTrackCount(truncatedTrackCount)
             }
+            self.trackCount = Self.effectiveTrackCount(
+                requestedTrackCount: requestedTrackCount,
+                itemCount: itemCount
+            )
         }
 
-        let totalSpacing = CGFloat(max(0, trackCount - 1)) * self.spacing
-        self.trackSize = max(0, (availableCrossAxis - totalSpacing) / CGFloat(trackCount))
+        let totalSpacing = MasonryValidation.finiteMultiply(
+            CGFloat(max(0, trackCount - 1)),
+            self.spacing
+        )
+        let remainingCrossAxis = MasonryValidation.finiteSubtract(availableCrossAxis, totalSpacing)
+        let resolvedTrackSize = remainingCrossAxis / CGFloat(trackCount)
+        self.trackSize = resolvedTrackSize.isFinite
+            ? MasonryValidation.normalizedLayoutLength(resolvedTrackSize)
+            : MasonryValidation.maximumLayoutLength
+    }
+
+    private static func effectiveTrackCount(
+        requestedTrackCount: Int,
+        itemCount: Int?
+    ) -> Int {
+        guard let itemCount else { return requestedTrackCount }
+        return min(requestedTrackCount, max(1, itemCount))
     }
 
     private static func stableAdaptiveTrackCountRatio(

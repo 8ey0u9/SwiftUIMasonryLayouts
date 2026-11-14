@@ -18,7 +18,7 @@
 在 Xcode 中添加 Swift Package 地址：
 
 ```text
-https://github.com/beyoug/SwiftUIMasonryLayouts.git
+https://github.com/8ey0u9/SwiftUIMasonryLayouts.git
 ```
 
 ## 快速开始
@@ -55,7 +55,47 @@ MasonryLayout(
 - `MasonryStack`：面向大多数页面场景的原生风格视图入口
 - `MasonryLayout`：面向高级组合场景的底层 `Layout` 入口
 - `MasonryTracks`：统一 `.fixed` 与 `.adaptive` 的轨道配置语义
+- `MasonrySpacing`：分别配置轨道间距和同一轨道内元素间距
 - `MasonryPlacement`：支持 `.shortestFirst` 与 `.sequential`
+
+## 示例 App
+
+仓库中的 Example App 是一个独立的 SwiftUI 宿主，用于展示公开 API 在真实应用环境中的使用方式。下面用三张图概括最重要的布局方向和轨道策略：
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>纵向布局</strong><br />
+      <sub>固定列 + shortestFirst</sub><br /><br />
+      <img src="ExamplesApp/Screenshots/vertical.png" alt="纵向瀑布流布局" width="260" />
+    </td>
+    <td align="center">
+      <strong>横向布局</strong><br />
+      <sub>固定行 + shortestFirst</sub><br /><br />
+      <img src="ExamplesApp/Screenshots/horizontal.png" alt="横向瀑布流布局" width="260" />
+    </td>
+    <td align="center">
+      <strong>自适应布局</strong><br />
+      <sub>Adaptive Columns</sub><br /><br />
+      <img src="ExamplesApp/Screenshots/adaptive.png" alt="自适应列布局" width="260" />
+    </td>
+  </tr>
+</table>
+
+其他示例页面还包括 `.sequential` 放置策略、直接使用 `MasonryLayout`，以及空数据、单元素和极端高度等边界场景。
+
+### 如何运行
+
+- 打开 `ExamplesApp/SwiftUIMasonryLayoutsExamplesApp.xcodeproj`
+- 选择 `SwiftUIMasonryLayoutsExamplesApp` 运行方案
+- 选择 iOS 26.0 或更高版本的模拟器或真机
+- 运行到 iOS 模拟器，或直接预览 `ExamplesHomeView.swift`
+
+Example App 位于仓库顶层的 `ExamplesApp/`，作为库的独立消费者存在。它用于演示公开 API 和进行 SwiftUI 真实环境验证，不属于 Package 发布产物，也不替代 `Tests/` 中的自动化测试。
+
+## 性能边界
+
+`MasonryStack` 和 `MasonryLayout` 是 SwiftUI 布局原语，不提供列表虚拟化。当前实现会测量并布局传入的全部子视图，适合中小规模内容集合；对于大量数据，建议结合分页、分段数据源或单独的虚拟化容器使用。
 
 ## API
 
@@ -99,6 +139,17 @@ public struct MasonryLayout: Layout {
 ```
 
 - 适用于需要原始 `Layout` 值的高级组合场景
+- `spacing:` 会同时设置轨道间距和元素间距
+- 需要分别控制两种间距时，可以使用：
+
+```swift
+MasonryLayout(
+    axis: .vertical,
+    tracks: .fixed(2),
+    trackSpacing: 16,
+    itemSpacing: 8
+)
+```
 
 ### `MasonryTracks`
 
@@ -121,6 +172,18 @@ public enum MasonryPlacement: Hashable, Sendable {
 - `.shortestFirst`：优先将元素放到当前最短的列或行
 - `.sequential`：按输入顺序轮转分配列或行
 
+### `MasonrySpacing`
+
+```swift
+public struct MasonrySpacing: Hashable, Sendable {
+    public var crossAxis: CGFloat
+    public var mainAxis: CGFloat
+}
+```
+
+- `crossAxis`：列与列之间，或行与行之间的间距
+- `mainAxis`：同一列或同一行中连续元素之间的间距
+
 ## 配置说明
 
 - `axis`：`.vertical` 表示列布局，`.horizontal` 表示行布局
@@ -134,13 +197,3 @@ public enum MasonryPlacement: Hashable, Sendable {
 - `MasonryStack(rows:)`：对应横向 + 固定轨道
 - `MasonryStack(adaptiveColumns:)`：对应纵向 + 自适应轨道
 - `MasonryStack(adaptiveRows:)`：对应横向 + 自适应轨道
-
-## 示例
-
-仓库中附带本地示例应用，可用于预览和验证主要布局场景：
-
-- 打开 `ExamplesApp/SwiftUIMasonryLayoutsExamplesApp.xcodeproj`
-- 选择 `SwiftUIMasonryLayoutsExamplesApp` 运行方案
-- 运行到 iOS 模拟器，或直接预览 `ExamplesHomeView.swift`
-
-示例应用仅用于本地演示与验证，不属于发布库产物的一部分。

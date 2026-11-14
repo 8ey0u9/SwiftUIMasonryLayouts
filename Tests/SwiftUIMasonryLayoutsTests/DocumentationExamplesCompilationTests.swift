@@ -31,6 +31,13 @@ final class DocumentationExamplesCompilationTests: XCTestCase {
             Text("Subview")
         }
 
+        let _ = MasonryLayout(
+            axis: .vertical,
+            tracks: .fixed(2),
+            trackSpacing: 16,
+            itemSpacing: 8
+        )
+
         XCTAssertTrue(true)
     }
 }

@@ -7,6 +7,8 @@ public struct MasonryStack<Content: View>: View {
     private let axis: Axis
     private let tracks: MasonryTracks
     private let spacing: CGFloat
+    private let trackSpacing: CGFloat
+    private let itemSpacing: CGFloat
     private let placement: MasonryPlacement
     private let content: () -> Content
 
@@ -20,15 +22,52 @@ public struct MasonryStack<Content: View>: View {
         self.axis = axis
         self.tracks = tracks
         self.spacing = spacing
+        self.trackSpacing = spacing
+        self.itemSpacing = spacing
         self.placement = placement
         self.content = content
+    }
+
+    public init(
+        axis: Axis = .vertical,
+        tracks: MasonryTracks = .fixed(2),
+        trackSpacing: CGFloat = 8,
+        itemSpacing: CGFloat = 8,
+        placement: MasonryPlacement = .shortestFirst,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.axis = axis
+        self.tracks = tracks
+        self.spacing = trackSpacing
+        self.trackSpacing = trackSpacing
+        self.itemSpacing = itemSpacing
+        self.placement = placement
+        self.content = content
+    }
+
+    public init(
+        axis: Axis = .vertical,
+        tracks: MasonryTracks = .fixed(2),
+        spacing: MasonrySpacing,
+        placement: MasonryPlacement = .shortestFirst,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.init(
+            axis: axis,
+            tracks: tracks,
+            trackSpacing: spacing.crossAxis,
+            itemSpacing: spacing.mainAxis,
+            placement: placement,
+            content: content
+        )
     }
 
     public var body: some View {
         MasonryLayout(
             axis: axis,
             tracks: tracks,
-            spacing: spacing,
+            trackSpacing: trackSpacing,
+            itemSpacing: itemSpacing,
             placement: placement
         ) {
             content()

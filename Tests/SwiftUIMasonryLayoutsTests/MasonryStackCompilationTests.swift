@@ -26,6 +26,15 @@ final class MasonryStackCompilationTests: XCTestCase {
             placement: .shortestFirst
         )
 
+        let _ = MasonryStack(
+            axis: .vertical,
+            tracks: .fixed(2),
+            trackSpacing: 16,
+            itemSpacing: 8
+        ) {
+            Text("Independent spacing")
+        }
+
         XCTAssertTrue(true)
     }
 }

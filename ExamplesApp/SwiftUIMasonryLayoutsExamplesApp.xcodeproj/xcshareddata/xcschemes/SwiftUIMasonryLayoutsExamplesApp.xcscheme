@@ -39,6 +39,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "09425353D081E58A5208C3FC"
+               BuildableName = "SwiftUIMasonryLayoutsExamplesAppUITests.xctest"
+               BlueprintName = "SwiftUIMasonryLayoutsExamplesAppUITests"
+               ReferencedContainer = "container:SwiftUIMasonryLayoutsExamplesApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

@@ -8,12 +8,11 @@ internal struct MasonryMeasurement: Equatable {
     let measuredSize: CGSize
 
     var normalizedSize: CGSize {
-        switch axis {
-        case .vertical:
-            return CGSize(width: trackSize, height: MasonryValidation.normalizedLength(measuredSize.height))
-        case .horizontal:
-            return CGSize(width: MasonryValidation.normalizedLength(measuredSize.width), height: trackSize)
-        }
+        MasonryValidation.normalizedMeasuredSize(
+            measuredSize,
+            axis: axis,
+            trackSize: trackSize
+        )
     }
 
     static func == (lhs: MasonryMeasurement, rhs: MasonryMeasurement) -> Bool {

@@ -49,6 +49,32 @@ final class MasonryLayoutCacheTests: XCTestCase {
         XCTAssertNil(cache.result(for: queryKey))
     }
 
+    func test_cache_invalidates_when_layout_direction_changes() {
+        let leftToRightKey = MasonryLayoutCacheKey(
+            axis: .vertical,
+            crossAxisLength: 320,
+            tracks: .fixed(2),
+            spacing: 8,
+            placement: .shortestFirst,
+            layoutDirection: .leftToRight,
+            subviewCount: 4
+        )
+        let rightToLeftKey = MasonryLayoutCacheKey(
+            axis: .vertical,
+            crossAxisLength: 320,
+            tracks: .fixed(2),
+            spacing: 8,
+            placement: .shortestFirst,
+            layoutDirection: .rightToLeft,
+            subviewCount: 4
+        )
+
+        var cache = MasonryLayoutCache()
+        cache.store(.empty, for: leftToRightKey)
+
+        XCTAssertNil(cache.result(for: rightToLeftKey))
+    }
+
     func test_cache_invalidates_when_subview_count_changes() {
         let cachedKey = MasonryLayoutCacheKey(
             axis: .vertical,
@@ -241,5 +267,81 @@ final class MasonryLayoutCacheTests: XCTestCase {
             cache.result(for: updatedKey),
             "Cache should invalidate when intrinsic subview measurements change even if the subview count stays the same."
         )
+    }
+
+    func test_measurement_cache_reuses_sizes_for_the_same_axis_track_size_and_count() {
+        var cache = MasonryLayoutCache()
+        let sizes = [
+            CGSize(width: 156, height: 120),
+            CGSize(width: 156, height: 80)
+        ]
+
+        cache.storeMeasurements(sizes, axis: .vertical, trackSize: 156)
+
+        XCTAssertEqual(
+            cache.measurements(axis: .vertical, trackSize: 156, subviewCount: 2),
+            sizes
+        )
+    }
+
+    func test_measurement_cache_invalidates_when_track_size_changes() {
+        var cache = MasonryLayoutCache()
+        cache.storeMeasurements(
+            [CGSize(width: 156, height: 120)],
+            axis: .vertical,
+            trackSize: 156
+        )
+
+        XCTAssertNil(
+            cache.measurements(axis: .vertical, trackSize: 140, subviewCount: 1)
+        )
+    }
+
+    func test_invalidate_clears_measurements_and_placement() {
+        let key = MasonryLayoutCacheKey(
+            axis: .vertical,
+            crossAxisLength: 320,
+            tracks: .fixed(2),
+            spacing: 8,
+            placement: .shortestFirst,
+            subviewCount: 1
+        )
+        var cache = MasonryLayoutCache()
+        cache.store(.empty, for: key)
+        cache.storeMeasurements(
+            [CGSize(width: 156, height: 120)],
+            axis: .vertical,
+            trackSize: 156
+        )
+
+        cache.invalidate()
+
+        XCTAssertNil(cache.result(for: key))
+        XCTAssertNil(cache.measurements(axis: .vertical, trackSize: 156, subviewCount: 1))
+    }
+
+    func test_fallback_size_is_reused_for_the_same_subview_count() {
+        var cache = MasonryLayoutCache()
+        let fallbackSize = CGSize(width: 320, height: 240)
+
+        cache.storeFallbackSize(fallbackSize, subviewCount: 3)
+
+        XCTAssertEqual(cache.fallbackSize(forSubviewCount: 3), fallbackSize)
+    }
+
+    func test_fallback_size_invalidates_when_subview_count_changes() {
+        var cache = MasonryLayoutCache()
+        cache.storeFallbackSize(CGSize(width: 320, height: 240), subviewCount: 3)
+
+        XCTAssertNil(cache.fallbackSize(forSubviewCount: 4))
+    }
+
+    func test_invalidate_clears_fallback_size() {
+        var cache = MasonryLayoutCache()
+        cache.storeFallbackSize(CGSize(width: 320, height: 240), subviewCount: 3)
+
+        cache.invalidate()
+
+        XCTAssertNil(cache.fallbackSize(forSubviewCount: 3))
     }
 }

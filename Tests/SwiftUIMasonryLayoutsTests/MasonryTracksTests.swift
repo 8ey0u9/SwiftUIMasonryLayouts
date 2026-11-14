@@ -60,7 +60,7 @@ final class MasonryTracksTests: XCTestCase {
             spacing: 0
         )
 
-        XCTAssertEqual(metrics.trackCount, Int.max)
+        XCTAssertEqual(metrics.trackCount, MasonryValidation.maximumTrackCount)
         XCTAssertTrue(metrics.trackSize.isFinite)
         XCTAssertGreaterThan(metrics.trackSize, 0)
     }
@@ -74,7 +74,7 @@ final class MasonryTracksTests: XCTestCase {
         )
 
         XCTAssertEqual(metrics.trackCount, 1)
-        XCTAssertEqual(metrics.trackSize, CGFloat.greatestFiniteMagnitude)
+        XCTAssertEqual(metrics.trackSize, MasonryValidation.maximumLayoutLength)
     }
 
     func test_adaptive_track_count_saturates_for_tiny_positive_minimum_without_collapsing_to_one() {
@@ -85,8 +85,67 @@ final class MasonryTracksTests: XCTestCase {
             spacing: 0
         )
 
-        XCTAssertEqual(metrics.trackCount, Int.max)
+        XCTAssertEqual(metrics.trackCount, MasonryValidation.maximumTrackCount)
         XCTAssertTrue(metrics.trackSize.isFinite)
         XCTAssertGreaterThan(metrics.trackSize, 0)
+    }
+
+    func test_fixed_track_count_is_capped_to_a_safe_upper_bound() {
+        let metrics = MasonryMetrics(
+            containerSize: CGSize(width: 320, height: 480),
+            axis: .vertical,
+            tracks: .fixed(Int.max),
+            spacing: 8
+        )
+
+        XCTAssertEqual(metrics.trackCount, MasonryValidation.maximumTrackCount)
+        XCTAssertTrue(metrics.trackSize.isFinite)
+    }
+
+    func test_effective_fixed_track_count_does_not_exceed_item_count() {
+        let metrics = MasonryMetrics(
+            containerSize: CGSize(width: 320, height: 480),
+            axis: .vertical,
+            tracks: .fixed(4),
+            spacing: 8,
+            itemCount: 2
+        )
+
+        XCTAssertEqual(metrics.trackCount, 2)
+        XCTAssertEqual(metrics.trackSize, 156)
+    }
+
+    func test_effective_adaptive_track_count_does_not_exceed_item_count() {
+        let metrics = MasonryMetrics(
+            containerSize: CGSize(width: 640, height: 480),
+            axis: .vertical,
+            tracks: .adaptive(min: 120),
+            spacing: 10,
+            itemCount: 2
+        )
+
+        XCTAssertEqual(metrics.trackCount, 2)
+    }
+
+    func test_extreme_geometry_is_bounded() {
+        let metrics = MasonryMetrics(
+            containerSize: CGSize(
+                width: CGFloat.greatestFiniteMagnitude,
+                height: CGFloat.greatestFiniteMagnitude
+            ),
+            axis: .vertical,
+            tracks: .fixed(2),
+            spacing: CGFloat.greatestFiniteMagnitude
+        )
+
+        XCTAssertEqual(metrics.trackSize, MasonryValidation.maximumLayoutLength / 2, accuracy: 0.001)
+        XCTAssertLessThanOrEqual(
+            metrics.containerSize.width,
+            MasonryValidation.maximumLayoutLength
+        )
+        XCTAssertLessThanOrEqual(
+            metrics.containerSize.height,
+            MasonryValidation.maximumLayoutLength
+        )
     }
 }

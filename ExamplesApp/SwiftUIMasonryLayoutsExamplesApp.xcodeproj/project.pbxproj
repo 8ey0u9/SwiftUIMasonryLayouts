@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		06FF50D94B2039827F7383C4 /* ExampleTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC8E7A64458778B8A5A3FD6 /* ExampleTile.swift */; };
+		25E0D27BD0F63AB930B0D89E /* SwiftUIMasonryLayoutsExamplesAppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168922DF369ED847DE65E7DF /* SwiftUIMasonryLayoutsExamplesAppUITests.swift */; };
 		2D301650AA598B3F0C42BA74 /* DirectLayoutExampleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08B38B8E107CB2757689D5A /* DirectLayoutExampleView.swift */; };
 		2DFB5982B9DC6A3D1BCCB012 /* SwiftUIMasonryLayouts in Frameworks */ = {isa = PBXBuildFile; productRef = C4E3D71E457FB2EFE4C601DD /* SwiftUIMasonryLayouts */; };
 		30A0B48BD014E6290E2BAFA6 /* AdaptiveRowsExampleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2D10B64D2ED3A1A4504B7A /* AdaptiveRowsExampleView.swift */; };
@@ -18,17 +19,30 @@
 		C8735629D5DBCF7F446EA097 /* AdaptiveColumnsExampleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CECDABB65F72E3922453914 /* AdaptiveColumnsExampleView.swift */; };
 		D3C70D37EDE459E6FB672AF1 /* ExampleTileData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94E18BCF4D0F14EF93F2109 /* ExampleTileData.swift */; };
 		DE8BA0CE8A70E4446D6D2D15 /* ExamplesHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83A3436025A28FA73B0DA2E /* ExamplesHomeView.swift */; };
+		E4A5B70B977B43A75CCE3327 /* ScreenshotRouteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B7B37BF9C1A27C4B2593DF2 /* ScreenshotRouteView.swift */; };
 		E9E0C5858327CE7A11CBBC20 /* EdgeCasesExampleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E823E86B30EA41F52A9267 /* EdgeCasesExampleView.swift */; };
 		ED840886D358B1FA263FBD1E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD7E0C00C7A8C0CD6C2CC46C /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		33E0D8A3E2EE539E2F9234CD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D75D189B0490C2DA53DDCB24 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5B6BBAFA3E2D092F51880B20;
+			remoteInfo = SwiftUIMasonryLayoutsExamplesApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		093A2E42FB1A8AA3C49C83E3 /* SwiftUIMasonryLayoutsExamplesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIMasonryLayoutsExamplesApp.swift; sourceTree = "<group>"; };
+		168922DF369ED847DE65E7DF /* SwiftUIMasonryLayoutsExamplesAppUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIMasonryLayoutsExamplesAppUITests.swift; sourceTree = "<group>"; };
 		1CC8E7A64458778B8A5A3FD6 /* ExampleTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleTile.swift; sourceTree = "<group>"; };
 		4CECDABB65F72E3922453914 /* AdaptiveColumnsExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveColumnsExampleView.swift; sourceTree = "<group>"; };
 		53BEF78D9D40B4C5148783D1 /* SwiftUIMasonryLayoutsExamplesApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SwiftUIMasonryLayoutsExamplesApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		61D690C8E094B995346BF472 /* native-stability-optimization */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "native-stability-optimization"; path = ..; sourceTree = SOURCE_ROOT; };
+		5DFEE16811CA3AAC00C7FA4A /* SwiftUIMasonryLayouts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwiftUIMasonryLayouts; path = ..; sourceTree = SOURCE_ROOT; };
 		9A72D78F26B1B400A4E318B3 /* BasicMasonryExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicMasonryExampleView.swift; sourceTree = "<group>"; };
+		9B7B37BF9C1A27C4B2593DF2 /* ScreenshotRouteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotRouteView.swift; sourceTree = "<group>"; };
 		9D2B1A47938F30E8E03A6CDA /* HorizontalRowsExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorizontalRowsExampleView.swift; sourceTree = "<group>"; };
 		B1109F17A8D61481A0345910 /* PlacementComparisonExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacementComparisonExampleView.swift; sourceTree = "<group>"; };
 		C1E823E86B30EA41F52A9267 /* EdgeCasesExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeCasesExampleView.swift; sourceTree = "<group>"; };
@@ -36,6 +50,7 @@
 		E83A3436025A28FA73B0DA2E /* ExamplesHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamplesHomeView.swift; sourceTree = "<group>"; };
 		E94E18BCF4D0F14EF93F2109 /* ExampleTileData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleTileData.swift; sourceTree = "<group>"; };
 		EC2D10B64D2ED3A1A4504B7A /* AdaptiveRowsExampleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveRowsExampleView.swift; sourceTree = "<group>"; };
+		EF74A6C1CB12E3FD11FFBC1B /* SwiftUIMasonryLayoutsExamplesAppUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SwiftUIMasonryLayoutsExamplesAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FD7E0C00C7A8C0CD6C2CC46C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FF3A1576654DC50A40C18FD5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -58,6 +73,7 @@
 				FD7E0C00C7A8C0CD6C2CC46C /* Assets.xcassets */,
 				E83A3436025A28FA73B0DA2E /* ExamplesHomeView.swift */,
 				FF3A1576654DC50A40C18FD5 /* Info.plist */,
+				9B7B37BF9C1A27C4B2593DF2 /* ScreenshotRouteView.swift */,
 				093A2E42FB1A8AA3C49C83E3 /* SwiftUIMasonryLayoutsExamplesApp.swift */,
 				5F7EF80B9F1346C28B079D7A /* Data */,
 				6274CECC522797D121C2ED4A /* Examples */,
@@ -69,7 +85,7 @@
 		29A14798EE91880E6F0857DA /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				61D690C8E094B995346BF472 /* native-stability-optimization */,
+				5DFEE16811CA3AAC00C7FA4A /* SwiftUIMasonryLayouts */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -79,6 +95,7 @@
 			children = (
 				29A14798EE91880E6F0857DA /* Packages */,
 				1D9C638F9EE7F044400FFC45 /* SwiftUIMasonryLayoutsExamplesApp */,
+				834D790E1D670612C857B9D1 /* SwiftUIMasonryLayoutsExamplesAppUITests */,
 				AE33CBE143509E39A7845387 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -105,6 +122,14 @@
 			path = Examples;
 			sourceTree = "<group>";
 		};
+		834D790E1D670612C857B9D1 /* SwiftUIMasonryLayoutsExamplesAppUITests */ = {
+			isa = PBXGroup;
+			children = (
+				168922DF369ED847DE65E7DF /* SwiftUIMasonryLayoutsExamplesAppUITests.swift */,
+			);
+			path = SwiftUIMasonryLayoutsExamplesAppUITests;
+			sourceTree = "<group>";
+		};
 		94A06D9943D0F525BE4B2B76 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -117,6 +142,7 @@
 			isa = PBXGroup;
 			children = (
 				53BEF78D9D40B4C5148783D1 /* SwiftUIMasonryLayoutsExamplesApp.app */,
+				EF74A6C1CB12E3FD11FFBC1B /* SwiftUIMasonryLayoutsExamplesAppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,6 +150,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		09425353D081E58A5208C3FC /* SwiftUIMasonryLayoutsExamplesAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5CA301FC29AB46E2F90BE78 /* Build configuration list for PBXNativeTarget "SwiftUIMasonryLayoutsExamplesAppUITests" */;
+			buildPhases = (
+				6F8B55392FE556DACF01E44B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9100849550C73DDF176C681B /* PBXTargetDependency */,
+			);
+			name = SwiftUIMasonryLayoutsExamplesAppUITests;
+			packageProductDependencies = (
+			);
+			productName = SwiftUIMasonryLayoutsExamplesAppUITests;
+			productReference = EF74A6C1CB12E3FD11FFBC1B /* SwiftUIMasonryLayoutsExamplesAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		5B6BBAFA3E2D092F51880B20 /* SwiftUIMasonryLayoutsExamplesApp */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A73190DA71AE679337D7DFF7 /* Build configuration list for PBXNativeTarget "SwiftUIMasonryLayoutsExamplesApp" */;
@@ -153,6 +197,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					09425353D081E58A5208C3FC = {
+						TestTargetID = 5B6BBAFA3E2D092F51880B20;
+					};
 					5B6BBAFA3E2D092F51880B20 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -177,6 +224,7 @@
 			projectRoot = "";
 			targets = (
 				5B6BBAFA3E2D092F51880B20 /* SwiftUIMasonryLayoutsExamplesApp */,
+				09425353D081E58A5208C3FC /* SwiftUIMasonryLayoutsExamplesAppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -207,11 +255,28 @@
 				DE8BA0CE8A70E4446D6D2D15 /* ExamplesHomeView.swift in Sources */,
 				B2FBE245D88708F868CF8B2A /* HorizontalRowsExampleView.swift in Sources */,
 				A9D3163857B712BE466B281F /* PlacementComparisonExampleView.swift in Sources */,
+				E4A5B70B977B43A75CCE3327 /* ScreenshotRouteView.swift in Sources */,
 				443E5DA174E2E493D9CB0C85 /* SwiftUIMasonryLayoutsExamplesApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6F8B55392FE556DACF01E44B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25E0D27BD0F63AB930B0D89E /* SwiftUIMasonryLayoutsExamplesAppUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9100849550C73DDF176C681B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5B6BBAFA3E2D092F51880B20 /* SwiftUIMasonryLayoutsExamplesApp */;
+			targetProxy = 33E0D8A3E2EE539E2F9234CD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		353F2170986FFFCF37F6E4AA /* Release */ = {
@@ -231,7 +296,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = thought.swiftuimasonrylayouts.examples;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
-				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -288,7 +352,8 @@
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -351,7 +416,38 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B362FCD66E7B54893FF62EF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SwiftUIMasonryLayoutsExamplesApp;
+			};
+			name = Release;
+		};
+		F1E4E0BC267BB61B789CB0F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SwiftUIMasonryLayoutsExamplesApp;
 			};
 			name = Debug;
 		};
@@ -372,7 +468,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = thought.swiftuimasonrylayouts.examples;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
-				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -394,6 +489,15 @@
 			buildConfigurations = (
 				FE8B87C49104B38D632C7591 /* Debug */,
 				353F2170986FFFCF37F6E4AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C5CA301FC29AB46E2F90BE78 /* Build configuration list for PBXNativeTarget "SwiftUIMasonryLayoutsExamplesAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1E4E0BC267BB61B789CB0F6 /* Debug */,
+				B362FCD66E7B54893FF62EF0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
