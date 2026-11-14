@@ -25,6 +25,27 @@ final class MasonryLayoutEngineTests: XCTestCase {
         XCTAssertEqual(result.frames[2].origin.y, 110)
     }
 
+    func test_fixed_two_column_layout_keeps_single_item_at_one_column_width() {
+        let metrics = MasonryMetrics(
+            containerSize: CGSize(width: 320, height: 600),
+            axis: .vertical,
+            tracks: .fixed(2),
+            spacing: 8
+        )
+
+        let result = MasonryLayoutEngine.layout(
+            itemSizes: [CGSize(width: metrics.trackSize, height: 120)],
+            metrics: metrics,
+            placement: .shortestFirst
+        )
+
+        XCTAssertEqual(metrics.trackCount, 2)
+        XCTAssertEqual(metrics.trackSize, 156)
+        XCTAssertEqual(result.frames.count, 1)
+        XCTAssertEqual(result.frames[0].width, 156)
+        XCTAssertEqual(result.contentSize.width, 320)
+    }
+
     func test_right_to_left_vertical_layout_mirrors_track_positions() {
         let metrics = MasonryMetrics(
             containerSize: CGSize(width: 210, height: 600),

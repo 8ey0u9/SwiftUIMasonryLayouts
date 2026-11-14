@@ -102,29 +102,27 @@ final class MasonryTracksTests: XCTestCase {
         XCTAssertTrue(metrics.trackSize.isFinite)
     }
 
-    func test_effective_fixed_track_count_does_not_exceed_item_count() {
+    func test_fixed_track_count_is_preserved_when_item_count_is_smaller() {
         let metrics = MasonryMetrics(
             containerSize: CGSize(width: 320, height: 480),
             axis: .vertical,
             tracks: .fixed(4),
-            spacing: 8,
-            itemCount: 2
+            spacing: 8
         )
 
-        XCTAssertEqual(metrics.trackCount, 2)
-        XCTAssertEqual(metrics.trackSize, 156)
+        XCTAssertEqual(metrics.trackCount, 4)
+        XCTAssertEqual(metrics.trackSize, 74)
     }
 
-    func test_effective_adaptive_track_count_does_not_exceed_item_count() {
+    func test_adaptive_track_count_is_geometry_driven() {
         let metrics = MasonryMetrics(
             containerSize: CGSize(width: 640, height: 480),
             axis: .vertical,
             tracks: .adaptive(min: 120),
-            spacing: 10,
-            itemCount: 2
+            spacing: 10
         )
 
-        XCTAssertEqual(metrics.trackCount, 2)
+        XCTAssertEqual(metrics.trackCount, 5)
     }
 
     func test_extreme_geometry_is_bounded() {

@@ -78,21 +78,15 @@ public struct MasonryLayout: Layout {
         Cache()
     }
 
-    public func updateCache(_ cache: inout Cache, subviews: Subviews) {
-        cache.layout.prepare(for: subviews)
-    }
-
     public func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
         cache: inout Cache
     ) -> CGSize {
-        cache.layout.prepare(for: subviews)
         guard !subviews.isEmpty else { return .zero }
         let containerContext = resolvedContainerContext(
             from: proposal,
-            subviews: subviews,
-            cache: &cache
+            subviews: subviews
         )
         return resolvedResult(containerContext: containerContext, subviews: subviews, cache: &cache).contentSize
     }
@@ -103,7 +97,6 @@ public struct MasonryLayout: Layout {
         subviews: Subviews,
         cache: inout Cache
     ) {
-        cache.layout.prepare(for: subviews)
         let containerContext = resolvedContainerContext(from: bounds.size)
         let result = resolvedResult(containerContext: containerContext, subviews: subviews, cache: &cache)
 
@@ -118,40 +111,27 @@ public struct MasonryLayout: Layout {
         subviews: Subviews,
         cache: inout Cache
     ) -> MasonryLayoutResult {
-        cache.layout.prepare(for: subviews)
-
         let metrics = MasonryMetrics(
             containerSize: containerContext.containerSize(for: axis),
             axis: axis,
             tracks: tracks,
             spacing: spacing,
-            itemSpacing: itemSpacing,
-            itemCount: subviews.count
+            itemSpacing: itemSpacing
         )
         let measurementProposal = axis == .vertical
             ? ProposedViewSize(width: metrics.trackSize, height: nil)
             : ProposedViewSize(width: nil, height: metrics.trackSize)
 
-        let itemSizes: [CGSize]
-        if let cachedMeasurements = cache.layout.measurements(
-            axis: axis,
-            trackSize: metrics.trackSize,
-            subviewCount: subviews.count
-        ) {
-            itemSizes = cachedMeasurements
-        } else {
-            itemSizes = subviews.map { subview in
-                MasonryMeasurement(
-                    axis: axis,
-                    trackSize: metrics.trackSize,
-                    measuredSize: subview.sizeThatFits(measurementProposal)
-                ).normalizedSize
-            }
-            cache.layout.storeMeasurements(
-                itemSizes,
+        // A Layout cache cannot know whether a subview's intrinsic size
+        // changed while its structural identity stayed the same. Always
+        // measure the current subviews, then cache only the pure layout
+        // result derived from those measurements.
+        let itemSizes = subviews.map { subview in
+            MasonryMeasurement(
                 axis: axis,
-                trackSize: metrics.trackSize
-            )
+                trackSize: metrics.trackSize,
+                measuredSize: subview.sizeThatFits(measurementProposal)
+            ).normalizedSize
         }
 
         let key = MasonryLayoutCacheKey(
@@ -185,19 +165,16 @@ public struct MasonryLayout: Layout {
 
     private func resolvedContainerContext(
         from proposal: ProposedViewSize,
-        subviews: Subviews,
-        cache: inout Cache
+        subviews: Subviews
     ) -> MasonryContainerContext {
         let crossAxisProposal = axis == .vertical ? proposal.width : proposal.height
         let fallbackSize: CGSize
 
         if crossAxisProposal != nil {
             fallbackSize = CGSize(width: 1, height: 1)
-        } else if let cachedFallbackSize = cache.layout.fallbackSize(
-            forSubviewCount: subviews.count
-        ) {
-            fallbackSize = cachedFallbackSize
         } else {
+            // This fallback is derived from the current subviews and must not
+            // be cached by subview count: stable subviews can change size.
             fallbackSize = subviews.reduce(CGSize(width: 1, height: 1)) { partialResult, subview in
                 let size = subview.sizeThatFits(.unspecified)
                 return CGSize(
@@ -205,7 +182,6 @@ public struct MasonryLayout: Layout {
                     height: max(partialResult.height, MasonryValidation.normalizedLayoutLength(size.height))
                 )
             }
-            cache.layout.storeFallbackSize(fallbackSize, subviewCount: subviews.count)
         }
 
         return resolvedContainerContext(from: proposal, fallbackSize: fallbackSize)

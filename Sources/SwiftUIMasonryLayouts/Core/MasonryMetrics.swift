@@ -15,8 +15,7 @@ internal struct MasonryMetrics: Equatable {
         axis: Axis,
         tracks: MasonryTracks,
         spacing: CGFloat,
-        itemSpacing: CGFloat? = nil,
-        itemCount: Int? = nil
+        itemSpacing: CGFloat? = nil
     ) {
         let safeWidth = MasonryValidation.normalizedLayoutLength(containerSize.width)
         let safeHeight = MasonryValidation.normalizedLayoutLength(containerSize.height)
@@ -30,11 +29,10 @@ internal struct MasonryMetrics: Equatable {
 
         switch tracks {
         case .fixed(let count):
-            let requestedTrackCount = MasonryValidation.normalizedFixedTrackCount(count)
-            self.trackCount = Self.effectiveTrackCount(
-                requestedTrackCount: requestedTrackCount,
-                itemCount: itemCount
-            )
+            // Fixed tracks describe the container geometry, not the number
+            // of currently supplied subviews. A single item in a two-column
+            // layout must still receive one two-column track's width.
+            self.trackCount = MasonryValidation.normalizedFixedTrackCount(count)
         case .adaptive(min: let minimum):
             let normalizedMinimum = MasonryValidation.normalizedAdaptiveMinimum(minimum)
             let rawTrackCount = Self.stableAdaptiveTrackCountRatio(
@@ -52,10 +50,7 @@ internal struct MasonryMetrics: Equatable {
                     : Int(rawTrackCount)
                 requestedTrackCount = MasonryValidation.normalizedTrackCount(truncatedTrackCount)
             }
-            self.trackCount = Self.effectiveTrackCount(
-                requestedTrackCount: requestedTrackCount,
-                itemCount: itemCount
-            )
+            self.trackCount = requestedTrackCount
         }
 
         let totalSpacing = MasonryValidation.finiteMultiply(
@@ -67,14 +62,6 @@ internal struct MasonryMetrics: Equatable {
         self.trackSize = resolvedTrackSize.isFinite
             ? MasonryValidation.normalizedLayoutLength(resolvedTrackSize)
             : MasonryValidation.maximumLayoutLength
-    }
-
-    private static func effectiveTrackCount(
-        requestedTrackCount: Int,
-        itemCount: Int?
-    ) -> Int {
-        guard let itemCount else { return requestedTrackCount }
-        return min(requestedTrackCount, max(1, itemCount))
     }
 
     private static func stableAdaptiveTrackCountRatio(
